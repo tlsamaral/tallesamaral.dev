@@ -1,5 +1,6 @@
 import type { Locale } from '@/app/i18n/config'
 import type { Dictionary } from '@/app/i18n/get-dictonary'
+import { type CaseEntry, casePath, cases } from '@/content/cases'
 import {
   type FeaturedProjectId,
   featuredProjects,
@@ -234,6 +235,102 @@ export function linksGraph(t: Dictionary, locale: Locale) {
           },
         ],
       },
+      personNode(t),
+      employerNode,
+      websiteNode(),
+    ],
+  }
+}
+
+function breadcrumbNode(url: string, trail: { name: string; item: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: trail.map((step, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      ...step,
+    })),
+  }
+}
+
+/** Index of long-form case studies. */
+export function casesGraph(t: Dictionary, locale: Locale) {
+  const url = pageUrl(locale, '/cases')
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: t.cases.metaTitle,
+        description: t.cases.metaDescription,
+        inLanguage: BCP47[locale],
+        isPartOf: { '@id': id.website },
+        about: { '@id': id.person },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        hasPart: cases.map((entry) => ({
+          '@type': 'TechArticle',
+          headline: entry.copy[locale].metaTitle,
+          url: `${site.url}${casePath(locale, entry.slug)}`,
+        })),
+      },
+      breadcrumbNode(url, [
+        { name: site.name, item: pageUrl(locale) },
+        { name: t.cases.eyebrow, item: url },
+      ]),
+      personNode(t),
+      employerNode,
+      websiteNode(),
+    ],
+  }
+}
+
+/** One case study: the article, its video when there is one, and the trail. */
+export function caseGraph(t: Dictionary, locale: Locale, entry: CaseEntry) {
+  const copy = entry.copy[locale]
+  const url = `${site.url}${casePath(locale, entry.slug)}`
+  const video = copy.sections.find((section) => section.video)?.video
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        '@id': `${url}#article`,
+        url,
+        headline: copy.metaTitle,
+        description: copy.description,
+        inLanguage: BCP47[locale],
+        image: `${site.url}${copy.cover.src}`,
+        dateModified: entry.updated,
+        datePublished: entry.updated,
+        author: { '@id': id.person },
+        isPartOf: { '@id': id.website },
+        ...(video && { video: { '@id': `${url}#video` } }),
+      },
+      ...(video
+        ? [
+            {
+              '@type': 'VideoObject',
+              '@id': `${url}#video`,
+              name: video.label,
+              description: video.caption,
+              thumbnailUrl: `${site.url}${video.poster}`,
+              contentUrl: `${site.url}${video.src}`,
+              uploadDate: entry.updated,
+              duration: 'PT1M34S',
+              inLanguage: 'en',
+            },
+          ]
+        : []),
+      breadcrumbNode(url, [
+        { name: site.name, item: pageUrl(locale) },
+        { name: t.cases.eyebrow, item: pageUrl(locale, '/cases') },
+        { name: copy.title, item: url },
+      ]),
       personNode(t),
       employerNode,
       websiteNode(),

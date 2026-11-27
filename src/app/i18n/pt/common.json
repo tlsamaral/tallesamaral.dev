@@ -18,7 +18,8 @@
     "language": "Idioma",
     "switchTo": "View in English",
     "theme": "Alternar tema de cores",
-    "home": "Talles Amaral, início"
+    "home": "Talles Amaral, início",
+    "cases": "Cases"
   },
   "hero": {
     "eyebrow": "Desenvolvedor full stack · IA e LLMs · Potim, SP",
@@ -58,18 +59,17 @@
       "lery": {
         "title": "Lery AI",
         "kind": "TCC de Engenharia de Computação",
-        "summary": "Um tutor de inglês sem tela, guiado por voz, que roda em um Raspberry Pi.",
-        "problem": "Muitos estudantes travam na hora de falar. Um tutor com LLM ingênuo piora isso: com um prompt enorme, ele responde a um aluno A1 em nível B2. O Lery trata o modelo como um componente de um sistema que controla o que ele vê, quando vê e como a resposta é verificada.",
-        "role": "Projeto e desenvolvimento do loop de voz no dispositivo, do serviço de agente, da API e do app mobile.",
+        "summary": "Um tutor de inglês por voz, sem tela, que roda em um Raspberry Pi.",
+        "problem": "Muita gente trava na hora de falar inglês, e o celular, onde os apps ensinam, também disputa a atenção. O Lery tira a prática da tela e trata o modelo como uma parte de um sistema que controla o que ele vê e confere o que vai ser falado.",
+        "role": "Aparelho, serviço de agente, API, app mobile, dashboard e laboratório de avaliação.",
         "highlights": [
-          "Contexto em camadas com orçamento explícito de tokens, e recuperação sob demanda via tool calling em vez de injetar todo o histórico a cada turno.",
-          "Compliance gate para níveis iniciantes: violações tipadas voltam ao tutor para uma única correção antes de qualquer resposta ser falada.",
-          "Cada turno avaliado em quatro pilares do CEFR com saída estruturada por schema, com fixtures de avaliação e um aluno sintético para testar o pipeline.",
-          "Traces com OpenTelemetry mostraram duas checagens independentes rodando em série; em paralelo, uma chamada inteira saiu do caminho crítico."
+          "Contexto em camadas, do estável ao volátil, e consulta sob demanda por tool calling em vez de injetar o histórico inteiro a cada turno.",
+          "A checagem de nível por modelo custava cerca de 5 s e virou código: limites de frases e palavras conferidos antes de qualquer resposta ser falada.",
+          "Com alunos simulados (A1, B1 e C1, 60 turnos), os turnos sem falha nas regras foram de 76,7% (uma execução) para 91,7% (média de quatro).",
+          "Nenhuma chave de provedor no aparelho: ele carrega só a própria chave, revogável."
         ],
         "gallery": [
-          "Capa do Lery AI: “O tutor de inglês que conversa”, com o mascote e cartões mostrando uma frase em português, o nível do modo ponte, a resposta em inglês, nota 92 e a proporção de inglês falado.",
-          "Visão da arquitetura do Lery AI, “Por dentro do Lery”: o aparelho com Raspberry Pi (wake word, Whisper, modo ponte, Gemini, Edge TTS, LED e mascote), o cérebro multiagente, a API Fastify e Prisma com PostgreSQL, um painel web em React e um app Expo, além da base pedagógica e dos números do projeto."
+          "Capa do Lery: “Fale inglês. Sem tela.”, com o mascote violeta, uma frase em português, a resposta em inglês e o indicador de 91,7% dos turnos sem falha com alunos simulados."
         ]
       },
       "postie": {
@@ -448,6 +448,19 @@
     "back": "tallesamaral.dev",
     "leryDetail": "Tutor de inglês por voz com IA · case",
     "coleteDetail": "Organizador de rachão · app no ar",
-    "arestaDetail": "Meu estúdio de software · site"
+    "arestaDetail": "Meu estúdio de software · site",
+    "casesDetail": "Projetos contados por dentro",
+    "casesLabel": "Cases"
+  },
+  "cases": {
+    "eyebrow": "Cases",
+    "title": "Projetos contados por dentro.",
+    "intro": "O problema, o que foi construído, as decisões, o que deu errado e o que os números permitem dizer.",
+    "read": "Ler o case",
+    "back": "Todos os cases",
+    "toc": "Nesta página",
+    "openImage": "Abrir imagem em tamanho real",
+    "metaTitle": "Cases de engenharia",
+    "metaDescription": "Estudos de caso de projetos de Talles Amaral: decisões de engenharia, erros, medições e limites."
   }
 }

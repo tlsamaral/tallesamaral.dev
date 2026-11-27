@@ -1,4 +1,6 @@
+import type { Locale } from '@/app/i18n/config'
 import { type Dictionary, getDictionary } from '@/app/i18n/get-dictonary'
+import { cases } from '@/content/cases'
 import { featuredProjects, site, socials } from '@/content/site'
 import { pageUrl } from './seo'
 
@@ -34,6 +36,8 @@ Talles Amaral is based in ${site.location.locality}, São Paulo, Brazil. Since A
 
 - [Portfolio (English)](${pageUrl('en')}): selected work, experience, about, FAQ and contact
 - [Portfólio (Português)](${pageUrl('pt')}): the same content in Brazilian Portuguese
+- [Case studies](${pageUrl('en', '/cases')}): long-form engineering write-ups
+${cases.map((c) => `- [${c.copy.en.metaTitle}](${pageUrl('en', `/cases/${c.slug}`)}): ${c.copy.en.description}`).join('\n')}
 - [Links](${pageUrl('en', '/links')}): profiles, projects and email in one place
 - [Full content for language models](${site.url}/llms-full.txt): everything on the site as plain text, in both languages
 
@@ -54,7 +58,7 @@ ${projects.join('\n')}
 `
 }
 
-function section(t: Dictionary, heading: string) {
+function section(t: Dictionary, locale: Locale, heading: string) {
   const lines: string[] = [`## ${heading}`, '']
 
   lines.push(t.meta.description, '')
@@ -80,6 +84,26 @@ function section(t: Dictionary, heading: string) {
       ...(links ? [`- ${links}`] : []),
       '',
     )
+  }
+
+  for (const entry of cases) {
+    const copy = entry.copy[locale]
+    lines.push(
+      `### ${copy.metaTitle}`,
+      '',
+      pageUrl(locale, `/cases/${entry.slug}`),
+      '',
+      copy.lead,
+      '',
+    )
+    for (const part of copy.sections) {
+      lines.push(`#### ${part.title}`, '', ...(part.body ?? []))
+      for (const b of part.blocks ?? [])
+        lines.push(`- ${b.kicker}: ${b.title}. ${b.text}`)
+      lines.push(...(part.list ?? []).map((item) => `- ${item}`))
+      if (part.note) lines.push('', part.note)
+      lines.push('')
+    }
   }
 
   lines.push(`### ${t.experience.eyebrow}`, '')
@@ -126,6 +150,6 @@ export async function buildLlmsFullTxt() {
 
 Contact: ${site.email} · GitHub ${socials.github.href} · LinkedIn ${socials.linkedin.href} · X ${socials.x.href}
 
-${section(en, 'English')}
-${section(pt, 'Português (Brasil)')}`
+${section(en, 'en', 'English')}
+${section(pt, 'pt', 'Português (Brasil)')}`
 }

@@ -13,7 +13,7 @@ export const site = {
   email: 'contact@tallesamaral.dev',
   avatar: 'https://github.com/tlsamaral.png',
   /** Last meaningful content change; used for sitemap and structured data. */
-  updated: '2026-10-16',
+  updated: '2026-11-27',
   location: { locality: 'Potim', region: 'SP', country: 'BR' },
   employer: 'UNISAL – Centro Universitário Salesiano de São Paulo',
 } as const
@@ -109,6 +109,8 @@ export interface FeaturedProjectMeta {
   stack: string[]
   links: ProjectLink[]
   gallery: ProjectGallery | null
+  /** Slug of the long-form case study under `/[locale]/cases`. */
+  caseSlug?: string
 }
 
 /** Cover that exists in each language; `src` is the default (pt). */
@@ -137,15 +139,21 @@ export const featuredProjects: FeaturedProjectMeta[] = [
     id: 'lery',
     year: '2026',
     stack: [
+      'Python',
       'TypeScript',
       'Fastify',
       'Gemini',
-      'OpenTelemetry',
       'PostgreSQL',
-      'Python',
       'React Native',
+      'React',
     ],
-    links: [{ kind: 'repo', href: 'https://github.com/tlsamaral/leryai' }],
+    caseSlug: 'lery',
+    links: [
+      {
+        kind: 'repo',
+        href: 'https://github.com/tlsamaral/lery-ai-engineering',
+      },
+    ],
     gallery: {
       aspect: 4 / 3,
       tone: 'light',
@@ -154,14 +162,6 @@ export const featuredProjects: FeaturedProjectMeta[] = [
           {
             en: '/projects/lery/thumb-en.jpg',
             pt: '/projects/lery/thumb-pt.jpg',
-          },
-          1600,
-          1200,
-        ),
-        localizedShot(
-          {
-            en: '/projects/lery/system-en.jpg',
-            pt: '/projects/lery/system-pt.jpg',
           },
           1600,
           1200,

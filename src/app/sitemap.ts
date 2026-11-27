@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { cases } from '@/content/cases'
 import { site } from '@/content/site'
 import { i18n } from './i18n/config'
 
@@ -6,6 +7,8 @@ const HREFLANG = { pt: 'pt-BR', en: 'en-US' } as const
 
 const PAGES = [
   { path: '', priority: 1 },
+  { path: '/cases', priority: 0.8 },
+  ...cases.map((c) => ({ path: `/cases/${c.slug}`, priority: 0.8 })),
   { path: '/links', priority: 0.6 },
 ]
 

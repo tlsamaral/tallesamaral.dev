@@ -11,7 +11,13 @@ import { Logomark } from './brand-icons'
 export function SplashScreen() {
   useEffect(() => {
     const root = document.documentElement
-    if (root.dataset.splash !== 'show') return
+    // Leaving the home page: drop the finished state so other pages don't
+    // inherit the delayed entrance. (While 'show', keep it: strict mode
+    // re-runs effects.)
+    const release = () => {
+      if (root.dataset.splash !== 'show') delete root.dataset.splash
+    }
+    if (root.dataset.splash !== 'show') return release
 
     const skip = () => {
       if (root.dataset.splash === 'show') root.dataset.splash = 'skip'
@@ -28,6 +34,7 @@ export function SplashScreen() {
       window.clearTimeout(done)
       window.removeEventListener('pointerdown', skip)
       window.removeEventListener('keydown', skip)
+      release()
     }
   }, [])
 

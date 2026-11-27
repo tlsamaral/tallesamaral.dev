@@ -16,6 +16,7 @@ export interface HeaderLabels {
   experience: string
   about: string
   contact: string
+  cases: string
   menu: string
   close: string
   switchTo: string
@@ -89,7 +90,12 @@ export function Header({
   labels: HeaderLabels
 }) {
   const pathname = usePathname()
+  const isHome = pathname === `/${locale}`
+  const onCases = pathname.startsWith(`/${locale}/cases`)
   const active = useActiveSection()
+  // Section anchors live on the home page; from elsewhere, go there first.
+  const sectionHref = (id: SectionId) =>
+    isHome ? `#${id}` : `/${locale}#${id}`
   const scrolled = useScrolled()
   const reduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
@@ -148,7 +154,7 @@ export function Header({
               return (
                 <li key={id} className="relative">
                   <a
-                    href={`#${id}`}
+                    href={sectionHref(id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
                       'relative z-10 block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200',
@@ -174,6 +180,20 @@ export function Header({
                 </li>
               )
             })}
+            <li className="relative">
+              <Link
+                href={`/${locale}/cases`}
+                aria-current={onCases ? 'page' : undefined}
+                className={cn(
+                  'block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200',
+                  onCases
+                    ? 'bg-subtle text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {labels.cases}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -245,7 +265,7 @@ export function Header({
                   className="border-b border-hairline"
                 >
                   <a
-                    href={`#${id}`}
+                    href={sectionHref(id)}
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-between py-3.5 text-2xl font-medium tracking-[-0.02em] active:opacity-60"
                   >
@@ -256,6 +276,18 @@ export function Header({
                   </a>
                 </motion.li>
               ))}
+              <li className="border-b border-hairline">
+                <Link
+                  href={`/${locale}/cases`}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between py-3.5 text-2xl font-medium tracking-[-0.02em] active:opacity-60"
+                >
+                  {labels.cases}
+                  <span className="font-mono text-xs text-faint">
+                    0{SECTIONS.length + 1}
+                  </span>
+                </Link>
+              </li>
               <li className="pt-4">
                 <Link
                   href={localeHref}

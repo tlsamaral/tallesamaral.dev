@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
+  BookOpenIcon,
   MailIcon,
 } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -135,6 +136,13 @@ export default async function LinksPage({ params }: PageProps) {
       external: false,
     },
     {
+      href: `/${locale}/cases`,
+      label: copy.casesLabel,
+      detail: copy.casesDetail,
+      icon: <BookOpenIcon aria-hidden="true" className="size-4" />,
+      external: false,
+    },
+    {
       href: `mailto:${site.email}`,
       label: copy.email,
       detail: site.email,
@@ -145,7 +153,7 @@ export default async function LinksPage({ params }: PageProps) {
 
   const projects: HubLink[] = [
     {
-      href: `/${locale}#project-lery`,
+      href: `/${locale}/cases/lery`,
       label: t.work.items.lery.title,
       detail: copy.leryDetail,
       icon: <ProjectIcon id="lery" />,

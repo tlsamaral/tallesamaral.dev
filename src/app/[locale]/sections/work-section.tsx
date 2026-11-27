@@ -1,9 +1,11 @@
-import { ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import Link from 'next/link'
 import type { Locale } from '@/app/i18n/config'
 import type { Dictionary } from '@/app/i18n/get-dictonary'
 import { ProjectGallery } from '@/components/site/project-gallery'
 import { SectionHeader } from '@/components/site/section-header'
-import { arrowNudge } from '@/components/site/styles'
+import { arrowNudge, buttonStyles } from '@/components/site/styles'
+import { casePath } from '@/content/cases'
 import {
   archiveProjects,
   type FeaturedProjectMeta,
@@ -51,12 +53,14 @@ function FeaturedProject({
   copy,
   labels,
   locale,
+  readCase,
   index,
 }: {
   meta: FeaturedProjectMeta
   copy: WorkCopy['items'][FeaturedProjectMeta['id']]
   labels: WorkCopy
   locale: Locale
+  readCase: string
   index: number
 }) {
   const flipped = index % 2 === 1
@@ -146,7 +150,21 @@ function FeaturedProject({
           </p>
         )}
 
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 empty:hidden">
+        <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 empty:hidden">
+          {meta.caseSlug && (
+            <li>
+              <Link
+                href={casePath(locale, meta.caseSlug)}
+                className={buttonStyles.primary}
+              >
+                {readCase}
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                />
+              </Link>
+            </li>
+          )}
           {meta.links.map((link) => (
             <li key={link.href}>
               <a
@@ -195,6 +213,7 @@ export function WorkSection({ t, locale }: { t: Dictionary; locale: Locale }) {
             copy={copy.items[meta.id]}
             labels={copy}
             locale={locale}
+            readCase={t.cases.read}
             index={index}
           />
         ))}

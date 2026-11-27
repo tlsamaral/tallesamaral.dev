@@ -18,7 +18,8 @@
     "language": "Language",
     "switchTo": "Ver em português",
     "theme": "Toggle color theme",
-    "home": "Talles Amaral, home"
+    "home": "Talles Amaral, home",
+    "cases": "Cases"
   },
   "hero": {
     "eyebrow": "Full stack developer · AI & LLMs · Potim, Brazil",
@@ -58,18 +59,17 @@
       "lery": {
         "title": "Lery AI",
         "kind": "Computer Engineering thesis",
-        "summary": "A screen-less, voice-first English tutor that runs on a Raspberry Pi.",
-        "problem": "Many learners freeze when they have to speak. A naive LLM tutor makes it worse: give it a long prompt and it answers an A1 student at B2 level. Lery treats the model as one component in a system that controls what it sees, when, and how its output is checked.",
-        "role": "Design and development across the device voice loop, agent service, API and mobile app.",
+        "summary": "A screenless voice tutor for spoken English that runs on a Raspberry Pi.",
+        "problem": "Many people freeze when they have to speak English, and the phone, where apps teach, also competes for attention. Lery takes practice off the screen and treats the model as one part of a system that controls what it sees and checks what is about to be spoken.",
+        "role": "Device, agent service, API, mobile app, dashboard and evaluation lab.",
         "highlights": [
-          "Layered context with explicit token budgets, plus just-in-time retrieval through tool calls instead of injecting full history every turn.",
-          "Compliance gate for beginner levels: typed violations are fed back to the tutor for one corrective retry before anything is spoken.",
-          "Every turn scored on four CEFR pillars using schema-constrained output, with eval fixtures and a synthetic student to test the pipeline.",
-          "OpenTelemetry traces showed two independent LLM checks running in series; running them in parallel removed a full call from the critical path."
+          "Layered context, from stable to volatile, with on-demand lookups through tool calls instead of injecting the whole history every turn.",
+          "A model-based level check cost about 5 s and became code: sentence and word limits are verified before anything is spoken.",
+          "With simulated students (A1, B1 and C1, 60 turns), turns passing every rule went from 76.7% (single run) to 91.7% (mean of four).",
+          "No provider keys on the device: it carries only its own revocable key."
         ],
         "gallery": [
-          "Lery AI cover: “The English tutor that talks back”, with the mascot and cards showing a Portuguese sentence, the bridge-mode level, the English reply, a score of 92 and the share of English spoken.",
-          "Lery AI architecture overview, “Under the hood of Lery”: the Raspberry Pi device (wake word, Whisper, bridge mode, Gemini, Edge TTS, LED and mascot), the multi-agent brain, the Fastify and Prisma API with PostgreSQL, a React dashboard and an Expo app, plus the research it rests on and project numbers."
+          "Lery cover: “Speak English. No screen.”, with the violet mascot, a sentence in Portuguese, the reply in English and a 91.7% figure for turns passing every rule with simulated students."
         ]
       },
       "postie": {
@@ -448,6 +448,19 @@
     "back": "tallesamaral.dev",
     "leryDetail": "Voice-first AI English tutor · case study",
     "coleteDetail": "Pickup football organizer · live app",
-    "arestaDetail": "My software studio · website"
+    "arestaDetail": "My software studio · website",
+    "casesDetail": "Projects told from the inside",
+    "casesLabel": "Case studies"
+  },
+  "cases": {
+    "eyebrow": "Case studies",
+    "title": "Projects, told from the inside.",
+    "intro": "The problem, what was built, the decisions, what went wrong and what the numbers can and cannot say.",
+    "read": "Read the case study",
+    "back": "All case studies",
+    "toc": "On this page",
+    "openImage": "Open image at full size",
+    "metaTitle": "Engineering case studies",
+    "metaDescription": "Case studies of projects by Talles Amaral: engineering decisions, mistakes, measurements and limits."
   }
 }
