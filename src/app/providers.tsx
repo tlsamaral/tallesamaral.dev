@@ -10,6 +10,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
+      // Same reason as InlineScript: the client copy of the theme script must
+      // not look executable, or React warns when the layout re-renders.
+      scriptProps={
+        typeof window === 'undefined' ? undefined : { type: 'text/plain' }
+      }
     >
       {children}
     </NextThemesProvider>

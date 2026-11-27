@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { InlineScript } from '@/components/site/inline-script'
 import { site } from '@/content/site'
 import { BCP47 } from '@/lib/seo'
 import { SPLASH_SCRIPT } from '@/lib/splash-script'
@@ -70,12 +71,14 @@ export default async function RootLayout({
   const { locale } = await params
 
   return (
-    <html lang={BCP47[locale as Locale]} suppressHydrationWarning>
+    <html
+      lang={BCP47[locale as Locale]}
+      // Lets Next skip smooth scrolling on route changes (see globals.css).
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script that must run before first paint
-          dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }}
-        />
+        <InlineScript code={SPLASH_SCRIPT} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
