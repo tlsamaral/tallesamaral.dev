@@ -21,6 +21,21 @@ export interface CaseVideo {
   caption: string
 }
 
+/** A layered stack, drawn top to bottom from most stable to most volatile. */
+export interface CaseStack {
+  title: string
+  from: string
+  to: string
+  layers: { name: string; changes: string; content: string }[]
+}
+
+export interface CaseTable {
+  title: string
+  columns: string[]
+  rows: string[][]
+  note?: string
+}
+
 export interface CaseSection {
   /** Anchor id, used by the table of contents. */
   id: string
@@ -31,8 +46,12 @@ export interface CaseSection {
   list?: string[]
   /** Fine print that must travel with the numbers above it. */
   note?: string
+  stack?: CaseStack
+  tables?: CaseTable[]
   figures?: CaseImage[]
   video?: CaseVideo
+  /** Sources for the claims in this section. */
+  links?: { href: string; label: string }[]
 }
 
 export interface CaseStudy {

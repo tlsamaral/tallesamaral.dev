@@ -101,6 +101,12 @@ function section(t: Dictionary, locale: Locale, heading: string) {
       for (const b of part.blocks ?? [])
         lines.push(`- ${b.kicker}: ${b.title}. ${b.text}`)
       lines.push(...(part.list ?? []).map((item) => `- ${item}`))
+      for (const layer of part.stack?.layers ?? [])
+        lines.push(`- ${layer.name} (${layer.changes}): ${layer.content}`)
+      for (const table of part.tables ?? []) {
+        lines.push('', `##### ${table.title}`, '')
+        for (const row of table.rows) lines.push(`- ${row.join(' | ')}`)
+      }
       if (part.note) lines.push('', part.note)
       lines.push('')
     }

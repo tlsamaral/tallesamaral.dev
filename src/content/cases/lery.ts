@@ -8,6 +8,8 @@ import type { CaseImage } from './types'
  */
 
 const REPO = 'https://github.com/tlsamaral/lery-ai-engineering'
+const PATTERNS = `${REPO}/blob/main/docs/patterns.md`
+const REFERENCES = `${REPO}/blob/main/docs/references.md`
 
 const slide = (name: string, alt: string, caption?: string): CaseImage => ({
   src: `/cases/lery/${name}.jpg`,
@@ -102,19 +104,168 @@ export const lery: CaseEntry = {
           id: 'turno',
           title: 'Um turno por dentro',
           body: [
-            'O aparelho reconhece “Hey Lery” localmente e grava a fala. Um serviço em TypeScript transcreve, monta o contexto em camadas, do estável ao volátil, pede o rascunho ao tutor e confere o nível em código antes de falar. A nota é calculada depois, para o aluno não esperar. Nenhuma chave de provedor fica no aparelho.',
-            'Não é um agente autônomo. Cada turno é um fluxo fixo: gerar, conferir, reescrever se reprovado, falar e avaliar depois. Uma aula precisa de previsibilidade mais do que de autonomia.',
+            'O aparelho reconhece “Hey Lery” localmente e grava a fala. Um serviço em TypeScript transcreve, monta o contexto, pede o rascunho ao tutor e confere o nível em código antes de falar. A nota é calculada depois, para o aluno não esperar. Nenhuma chave de provedor fica no aparelho.',
           ],
           figures: [
             slide(
               '05-talk-pt',
               'Slide “Ouvir, pensar, falar”: wake word no aparelho; gravação que para após 1,4 s de silêncio; transcrição, tutor e verificação de nível no serviço; voz frase por frase. Nenhuma chave de provedor no aparelho.',
             ),
+          ],
+        },
+        {
+          id: 'contexto',
+          title: 'Context engineering e padrões',
+          body: [
+            'O difícil não foi chamar o modelo, foi controlar o contexto: decidir o que ele vê, quando vê e como a resposta é conferida. O prompt do tutor é montado em camadas, do que quase nunca muda ao que muda a cada lição. Detalhes do aluno vêm por ferramentas quando preciso, e um cartão escrito ao fim da sessão serve de memória para a próxima.',
+            'O Lery não é um agente autônomo: é um fluxo fixo que gera, confere em código e só então fala. Escolhi previsibilidade.',
+          ],
+          stack: {
+            title: 'Contexto em camadas',
+            from: 'Mais estável',
+            to: 'Mais volátil',
+            layers: [
+              {
+                name: 'Persona',
+                changes: 'muda no deploy',
+                content: 'Quem é o tutor, e que a resposta será falada.',
+              },
+              {
+                name: 'Estilo do tutor',
+                changes: 'por aluno',
+                content: 'O tom escolhido.',
+              },
+              {
+                name: 'Retrato do aluno',
+                changes: 'por sessão',
+                content: 'Erros recorrentes e assuntos em aberto.',
+              },
+              {
+                name: 'Estado da sessão',
+                changes: 'por sessão',
+                content: 'Regras do nível CEFR e limite da resposta.',
+              },
+              {
+                name: 'Roteiro da lição',
+                changes: 'por lição',
+                content:
+                  'Só na lição guiada; prevalece sobre o comportamento geral.',
+              },
+            ],
+          },
+          figures: [
             slide(
               '04-arch-pt',
               'Slide do interior do serviço num turno de aluno A1: contexto montado do estável ao volátil (persona, retrato do aluno, estado, roteiro), rascunho reprovado e reescrito pela verificação de nível em código, fala e resumo da sessão que vira memória da próxima.',
               'Exemplo ilustrativo; as regras e os limites são os do código.',
             ),
+          ],
+          tables: [
+            {
+              title: 'Técnicas de contexto',
+              columns: ['Técnica', 'No Lery', 'Ressalva'],
+              rows: [
+                [
+                  'Contexto em camadas',
+                  'A pilha acima',
+                  'O ganho com cache de prompt não foi medido',
+                ],
+                [
+                  'Recuperação sob demanda',
+                  'Ferramentas para erros recentes, estruturas dominadas e assuntos em aberto',
+                  'Um resumo curto também vai no prompt',
+                ],
+                [
+                  'Notas estruturadas entre sessões',
+                  'O Sumarizador grava um cartão que a próxima sessão lê',
+                  'É memória, não compactação de janela',
+                ],
+                [
+                  'Chamadas especializadas',
+                  'Tutor, Avaliador, Sumarizador e Reflector, cada um com prompt, modelo, raciocínio e saída estruturada',
+                  'Não são subagentes autônomos',
+                ],
+              ],
+            },
+            {
+              title: 'Padrões de fluxo e de projeto',
+              columns: ['Padrão', 'No Lery', 'Origem e ressalva'],
+              rows: [
+                [
+                  'Workflow, não agente',
+                  'O código decide o próximo passo',
+                  'Anthropic, Building effective agents',
+                ],
+                [
+                  'Roteamento por regras',
+                  'Nível de apoio, modo e nível CEFR, sem chamar modelo',
+                  'Anthropic, Building effective agents',
+                ],
+                [
+                  'Gerar, conferir, reescrever',
+                  'Portão em código; uma reescrita com o motivo',
+                  'Adaptação do evaluator-optimizer',
+                ],
+                [
+                  'Avaliação adiada',
+                  'A nota é calculada depois da fala',
+                  'Fora do caminho que o aluno espera',
+                ],
+                [
+                  'Reflexão com humano no ciclo',
+                  'A contestação do aluno pode virar nota de calibração, versionada e limitada',
+                  'Inspirado em Reflexion; efeito não medido',
+                ],
+                [
+                  'Strategy + Adapter',
+                  'Uma interface, várias implementações de provedor',
+                  'Gamma et al.; só o Gemini foi medido',
+                ],
+                [
+                  'Máquina de estados',
+                  'O aparelho nunca grava enquanto fala',
+                  'Padrão clássico',
+                ],
+                [
+                  'Decisão local primeiro',
+                  'Wake word, filtro de ruído e nota da repetição sem modelo',
+                  'Sem custo de chamada',
+                ],
+              ],
+            },
+            {
+              title: 'O que estudei e o que entrou',
+              columns: ['Tema', 'No Lery'],
+              rows: [
+                [
+                  'Tokens e custo',
+                  'Raciocínio mínimo no tutor e no avaliador; script de custo (pnpm cost)',
+                ],
+                [
+                  'Memória externa e episódica',
+                  'Retrato do aluno e cartão de sessão',
+                ],
+                ['Tool calling', 'Quatro ferramentas pedagógicas'],
+                [
+                  'Papéis especializados e LLM como juiz',
+                  'Chamadas por papel; juiz só no laboratório, como sinal secundário',
+                ],
+                [
+                  'RAG com vetores',
+                  'Não usado: os fatos de um aluno cabem num cartão estruturado',
+                ],
+                [
+                  'LangChain e LangGraph',
+                  'Não usados: o fluxo é curto e fica em código TypeScript próprio',
+                ],
+                ['MCP', 'Não usado'],
+                ['Compressão da janela', 'Não usada como técnica própria'],
+              ],
+            },
+          ],
+          links: [
+            { href: PATTERNS, label: 'Padrões em detalhe' },
+            { href: REFERENCES, label: 'Referências' },
           ],
         },
         {
@@ -239,19 +390,170 @@ export const lery: CaseEntry = {
           id: 'turn',
           title: 'Inside a turn',
           body: [
-            'The device detects “Hey Lery” locally and records. A TypeScript service transcribes, assembles layered context from stable to volatile, asks the tutor for a draft and checks the level in code before anything is spoken. Grading happens afterwards so the learner does not wait. No provider keys live on the device.',
-            'This is not an autonomous agent. Each turn is a fixed workflow: generate, check, rewrite if rejected, speak, grade later. A lesson needs predictability more than autonomy.',
+            'The device detects “Hey Lery” locally and records. A TypeScript service transcribes, assembles the context, asks the tutor for a draft and checks the level in code before anything is spoken. Grading happens afterwards so the learner does not wait. No provider keys live on the device.',
           ],
           figures: [
             slide(
               '05-talk-en',
               'Slide “Listen, think, speak”: wake word on the device; recording that stops after 1.4 s of silence; transcription, tutor and level gate in the service; voice sentence by sentence. No provider keys on the device.',
             ),
+          ],
+        },
+        {
+          id: 'context',
+          title: 'Context engineering and patterns',
+          body: [
+            'The hard part was not calling a model, it was controlling context: deciding what it sees, when it sees it and how the reply is checked. The tutor prompt is built in layers, from what rarely changes to what changes every lesson. Learner details are fetched through tools when needed, and a card written at the end of a session is the memory for the next.',
+            'Lery is not an autonomous agent: it is a fixed workflow that generates, checks in code and only then speaks. I chose predictability.',
+          ],
+          stack: {
+            title: 'Layered context',
+            from: 'Most stable',
+            to: 'Most volatile',
+            layers: [
+              {
+                name: 'Persona',
+                changes: 'changes on deploy',
+                content: 'Who the tutor is, and that the reply will be spoken.',
+              },
+              {
+                name: 'Tutor style',
+                changes: 'per learner',
+                content: 'The chosen tone.',
+              },
+              {
+                name: 'Learner snapshot',
+                changes: 'per session',
+                content: 'Recurring mistakes and open topics.',
+              },
+              {
+                name: 'Session state',
+                changes: 'per session',
+                content: 'CEFR level rules and reply limit.',
+              },
+              {
+                name: 'Lesson script',
+                changes: 'per lesson',
+                content: 'Guided lessons only; overrides general behavior.',
+              },
+            ],
+          },
+          figures: [
             slide(
               '04-arch-en',
               'Slide of one A1 turn inside the service: context built from stable to volatile (persona, learner snapshot, state, lesson script), a draft rejected and rewritten by the level gate in code, speech, and a session summary that becomes the next session’s memory.',
               'Illustrative example; the rules and limits are the ones in code.',
             ),
+          ],
+          tables: [
+            {
+              title: 'Context techniques',
+              columns: ['Technique', 'In Lery', 'Caveat'],
+              rows: [
+                [
+                  'Layered context',
+                  'The stack above',
+                  'Prompt cache gains were not measured',
+                ],
+                [
+                  'Just-in-time retrieval',
+                  'Tools for recent errors, mastered structures and open topics',
+                  'A short snapshot is also in the prompt',
+                ],
+                [
+                  'Structured notes across sessions',
+                  'The summarizer writes a card the next session reads',
+                  'Memory, not window compaction',
+                ],
+                [
+                  'Single-purpose calls',
+                  'Tutor, evaluator, summarizer and reflector, each with its own prompt, model, reasoning effort and structured output',
+                  'Not autonomous sub-agents',
+                ],
+              ],
+            },
+            {
+              title: 'Workflow and design patterns',
+              columns: ['Pattern', 'In Lery', 'Origin and caveat'],
+              rows: [
+                [
+                  'Workflow, not agent',
+                  'Code decides the next step',
+                  'Anthropic, Building effective agents',
+                ],
+                [
+                  'Routing by rules',
+                  'Support level, mode and CEFR level, with no model call',
+                  'Anthropic, Building effective agents',
+                ],
+                [
+                  'Generate, check, rewrite',
+                  'A gate in code; one rewrite with the reason',
+                  'Adapted from evaluator-optimizer',
+                ],
+                [
+                  'Deferred evaluation',
+                  'The grade is computed after speaking',
+                  'Off the path the learner waits on',
+                ],
+                [
+                  'Human-in-the-loop reflection',
+                  'A disputed grade may become a versioned, capped calibration note',
+                  'Inspired by Reflexion; effect not measured',
+                ],
+                [
+                  'Strategy + Adapter',
+                  'One interface, several provider implementations',
+                  'Gamma et al.; only Gemini was measured',
+                ],
+                [
+                  'State machine',
+                  'The device never records while it talks',
+                  'Classic pattern',
+                ],
+                [
+                  'Local decision first',
+                  'Wake word, noise gate and repetition score with no model',
+                  'No call cost',
+                ],
+              ],
+            },
+            {
+              title: 'What I studied and what made it in',
+              columns: ['Topic', 'In Lery'],
+              rows: [
+                [
+                  'Tokens and cost',
+                  'Minimal reasoning on tutor and evaluator; a cost script (pnpm cost)',
+                ],
+                [
+                  'External and episodic memory',
+                  'Learner snapshot and session card',
+                ],
+                ['Tool calling', 'Four pedagogical tools'],
+                [
+                  'Specialized roles and LLM as judge',
+                  'One call per role; the judge only in the lab, as a secondary signal',
+                ],
+                [
+                  'Vector RAG',
+                  'Not used: one learner’s facts fit in a structured card',
+                ],
+                [
+                  'LangChain and LangGraph',
+                  'Not used: the flow is short and lives in my own TypeScript',
+                ],
+                ['MCP', 'Not used'],
+                [
+                  'Context window compression',
+                  'Not used as a technique of its own',
+                ],
+              ],
+            },
+          ],
+          links: [
+            { href: PATTERNS, label: 'Patterns in detail' },
+            { href: REFERENCES, label: 'References' },
           ],
         },
         {

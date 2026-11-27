@@ -7,6 +7,8 @@ import type { Locale } from '@/app/i18n/config'
 import { getDictionary, isLocale } from '@/app/i18n/get-dictonary'
 import { localizedAlternates, ogLocale } from '@/app/i18n/metadata'
 import { CaseFigure } from '@/components/case/case-figure'
+import { CaseLayers } from '@/components/case/case-layers'
+import { CaseDataTable } from '@/components/case/case-table'
 import { CaseVideo } from '@/components/case/case-video'
 import { JsonLd } from '@/components/site/json-ld'
 import { PageShell } from '@/components/site/page-shell'
@@ -112,6 +114,8 @@ function Section({
         </p>
       )}
 
+      {section.stack && <CaseLayers stack={section.stack} />}
+
       {section.blocks && (
         <ul className="mt-6 space-y-8">
           {section.blocks.map((block) => (
@@ -151,6 +155,31 @@ function Section({
             <CaseFigure key={image.src} image={image} openLabel={openLabel} />
           ))}
         </div>
+      )}
+
+      {section.tables?.map((table) => (
+        <CaseDataTable key={table.title} table={table} />
+      ))}
+
+      {section.links && (
+        <ul data-reveal className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          {section.links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium"
+              >
+                <span className="link-underline">{link.label}</span>
+                <ArrowUpRightIcon
+                  aria-hidden="true"
+                  className={cn('size-4 text-muted-foreground', arrowNudge)}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   )
