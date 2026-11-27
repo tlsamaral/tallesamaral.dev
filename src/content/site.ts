@@ -41,7 +41,8 @@ export const socials: Record<
   },
 }
 
-export type ProjectLinkKind = 'repo' | 'live'
+/** `writeup` is a documentation repository: no source code in it. */
+export type ProjectLinkKind = 'repo' | 'live' | 'writeup'
 
 export interface ProjectLink {
   kind: ProjectLinkKind
@@ -150,7 +151,7 @@ export const featuredProjects: FeaturedProjectMeta[] = [
     caseSlug: 'lery',
     links: [
       {
-        kind: 'repo',
+        kind: 'writeup',
         href: 'https://github.com/tlsamaral/lery-ai-engineering',
       },
     ],

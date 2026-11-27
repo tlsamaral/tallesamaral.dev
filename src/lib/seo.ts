@@ -96,7 +96,7 @@ function websiteNode() {
 }
 
 const PROJECT_TYPE: Record<FeaturedProjectId, Record<string, unknown>> = {
-  lery: { '@type': 'SoftwareSourceCode' },
+  lery: { '@type': 'CreativeWork' },
   postie: { '@type': 'SoftwareSourceCode' },
   boua: {
     '@type': 'SoftwareApplication',

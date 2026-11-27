@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 type WorkCopy = Dictionary['work']
 
 function linkLabel(link: ProjectLink, copy: WorkCopy) {
-  const base = link.kind === 'repo' ? copy.repo : copy.live
+  const base = copy[link.kind]
   return link.note ? `${base} · ${link.note}` : base
 }
 

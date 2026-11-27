@@ -188,7 +188,8 @@
     },
     "galleryLabel": "{title} screenshots",
     "showImage": "Show image {n} of {total}",
-    "inDevelopment": "In development"
+    "inDevelopment": "In development",
+    "writeup": "Write-up on GitHub"
   },
   "experience": {
     "eyebrow": "Experience",
